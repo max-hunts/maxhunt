@@ -199,6 +199,7 @@ The previous site is archived for reference (not served, not built):
 
 ## Conventions / gotchas
 - Keep `public/CNAME` = `maxhunt.dev`.
+- `package.json` `overrides` force `css-select` 7, `css-what` 8.1+ and `domutils` 4.1+ (security fixes, Dec 2026) because `svgo` 4.1.0 (via Astro) still asks for the vulnerable majors. Remove them once Astro's `svgo` depends on `css-select` ^7 itself. Don't run `npm audit fix --force`: it downgrades Astro to 5.
 - Content frontmatter still references images as `/images/foo.jpg` strings, but those files now live in `src/assets/images/` — `src/lib/images.ts` maps the string back to the imported asset. If you add a project image, drop it in `src/assets/images/` (NOT `public/images`, which no longer exists).
 - The guibe scroll/drag frame-sequence is implemented (`FrameSequence.tsx` + `sequence` frontmatter on `guibe.md`, frames in `public/guibe-sq/`). Reuse it on any project by adding a `sequence` block.
 - `Shiba.tsx` is gated to pointer (`hover: hover`) devices with motion allowed — it won't render on touch or under `prefers-reduced-motion` (so it's invisible in the preview tool, which emulates reduced-motion).
