@@ -153,6 +153,7 @@ A fully client-side rebuild of polypaint.io (2022, public repo `max-hunts/POLYPA
   - Layout: the wallet popup and the basket share one right-hand flex column; the wallet never shrinks (its Confirm button must stay visible), the basket below it scrolls. On phones both become bottom sheets and the wallet sheet sits above the basket sheet.
   - Motion follows the site rule: only `transform` and `opacity` are transitioned or animated.
   - Demo UI copy and the case study use American spelling ("color", "recolor"); contract identifiers keep their original `Colour`.
+  - `demos/polypaint/package.json` `overrides` force `ws` 8.23.4+ (security fixes, Dec 2026) because `viem` pins an older exact version. `ws` is not in the browser bundle. Remove it once `viem` pins 8.23.4 or later.
   - Never copy keys or RPC URLs from the 2022 repo (its `server/index.js` hard-codes a node URL containing an API key).
   - The case study does not quote the 2022 mainnet contract address: it could not be checked on Polygonscan from the cloud sandbox. Verify it before adding it.
 
@@ -199,6 +200,7 @@ The previous site is archived for reference (not served, not built):
 
 ## Conventions / gotchas
 - Keep `public/CNAME` = `maxhunt.dev`.
+- `package.json` `overrides` force `css-select` 7, `css-what` 8.1+ and `domutils` 4.1+ (security fixes, Dec 2026) because `svgo` 4.1.0 (via Astro) still asks for the vulnerable majors. Remove them once Astro's `svgo` depends on `css-select` ^7 itself. Don't run `npm audit fix --force`: it downgrades Astro to 5.
 - Content frontmatter still references images as `/images/foo.jpg` strings, but those files now live in `src/assets/images/` — `src/lib/images.ts` maps the string back to the imported asset. If you add a project image, drop it in `src/assets/images/` (NOT `public/images`, which no longer exists).
 - The guibe scroll/drag frame-sequence is implemented (`FrameSequence.tsx` + `sequence` frontmatter on `guibe.md`, frames in `public/guibe-sq/`). Reuse it on any project by adding a `sequence` block.
 - `Shiba.tsx` is gated to pointer (`hover: hover`) devices with motion allowed — it won't render on touch or under `prefers-reduced-motion` (so it's invisible in the preview tool, which emulates reduced-motion).
