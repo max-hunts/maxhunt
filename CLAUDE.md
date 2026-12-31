@@ -153,6 +153,7 @@ A fully client-side rebuild of polypaint.io (2022, public repo `max-hunts/POLYPA
   - Layout: the wallet popup and the basket share one right-hand flex column; the wallet never shrinks (its Confirm button must stay visible), the basket below it scrolls. On phones both become bottom sheets and the wallet sheet sits above the basket sheet.
   - Motion follows the site rule: only `transform` and `opacity` are transitioned or animated.
   - Demo UI copy and the case study use American spelling ("color", "recolor"); contract identifiers keep their original `Colour`.
+  - `demos/polypaint/package.json` `overrides` force `ws` 8.23.4+ (security fixes, Dec 2026) because `viem` pins an older exact version. `ws` is not in the browser bundle. Remove it once `viem` pins 8.23.4 or later.
   - Never copy keys or RPC URLs from the 2022 repo (its `server/index.js` hard-codes a node URL containing an API key).
   - The case study does not quote the 2022 mainnet contract address: it could not be checked on Polygonscan from the cloud sandbox. Verify it before adding it.
 
